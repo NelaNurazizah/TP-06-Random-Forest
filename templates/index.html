@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Prediksi Penyakit Jantung - Random Forest</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6f9;
+      color: #333;
+    }
+    .container {
+      width: 750px;
+      background: #fff;
+      margin: 50px auto;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #0066cc;
+      margin-bottom: 25px;
+    }
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px 20px;
+    }
+    label { font-weight: bold; font-size: 14px; }
+    input {
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    button {
+      grid-column: span 2;
+      padding: 10px;
+      font-size: 16px;
+      background: #0066cc;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover { background: #004f9a; }
+    .result {
+      text-align: center;
+      margin-top: 20px;
+      padding: 15px;
+      font-size: 18px;
+      border-radius: 8px;
+      background: #e9f3ff;
+    }
+    .images {
+      margin-top: 30px;
+      text-align: center;
+    }
+    .images img {
+      width: 90%;
+      max-width: 520px;
+      margin: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Prediksi Penyakit Jantung</h2>
+    <form action="/predict" method="post">
+      <label>Age</label><input type="number" name="age" step="any" required>
+      <label>Sex (1=Male, 0=Female)</label><input type="number" name="sex" min="0" max="1" required>
+      <label>Chest Pain Type (cp)</label><input type="number" name="cp" required>
+      <label>Resting BP (trestbps)</label><input type="number" name="trestbps" required>
+      <label>Cholesterol (chol)</label><input type="number" name="chol" required>
+      <label>Fasting Blood Sugar (fbs)</label><input type="number" name="fbs" min="0" max="1" required>
+      <label>Rest ECG (restecg)</label><input type="number" name="restecg" required>
+      <label>Max Heart Rate (thalach)</label><input type="number" name="thalach" required>
+      <label>Exercise Angina (exang)</label><input type="number" name="exang" min="0" max="1" required>
+      <label>Oldpeak</label><input type="number" name="oldpeak" step="any" required>
+      <label>Slope</label><input type="number" name="slope" required>
+      <label>CA</label><input type="number" name="ca" required>
+      <label>Thal</label><input type="number" name="thal" required>
+      <button type="submit">Prediksi</button>
+    </form>
+
+    {% if prediction_text %}
+      <div class="result">{{ prediction_text }}</div>
+    {% endif %}
+
+    {% if show_images %}
+      <div class="images">
+        <h3>Evaluasi Model Random Forest</h3>
+        <img src="{{ url_for('static', filename='confusion_matrix.png') }}" alt="Confusion Matrix">
+        <img src="{{ url_for('static', filename='roc_curve.png') }}" alt="ROC Curve">
+        <img src="{{ url_for('static', filename='feature_importance.png') }}" alt="Feature Importance">
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
